@@ -67,7 +67,7 @@ class ContactRepository:
         today = date.today()
         end_date = today + timedelta(days=days)
         
-        current_mont = today.month
+        current_month = today.month
         current_day = today.day
         end_month = end_date.month
         end_day = end_date.day
@@ -78,20 +78,20 @@ class ContactRepository:
                 or_(
                     # Same month: day between today and end_day
                     and_(
-                        extract('month', Contact.birthday) == current_mont,
+                        extract('month', Contact.birthday) == current_month,
                         extract('day', Contact.birthday) >= current_day,
-                        extract('day', Contact.birthday) <= end_day if current_mont == end_month else 31
+                        extract('day', Contact.birthday) <= end_day if current_month == end_month else 31
                     ),
                     # Different months between today and end month
                     and_(
-                        extract('month', Contact.birthday) > current_mont,
+                        extract('month', Contact.birthday) > current_month,
                         extract('month', Contact.birthday) < end_month
-                    ) if current_mont != end_month else False,
+                    ) if current_month != end_month else False,
                     # End month: day <= end_day
                     and_(
                         extract('month', Contact.birthday) == end_month,
                         extract('day', Contact.birthday) <= end_day
-                    ) if current_mont != end_month else False
+                    ) if current_month != end_month else False
                 )
             )
         else:
@@ -100,11 +100,11 @@ class ContactRepository:
                 or_(
                     # Rest of current year: from today to december 31
                     and_(
-                        extract('month', Contact.birthday) == current_mont,
+                        extract('month', Contact.birthday) == current_month,
                         extract('day', Contact.birthday) >= current_day
                     ),
                     # Months after current month in current year
-                    extract('month', Contact.birthday) > current_mont,
+                    extract('month', Contact.birthday) > current_month,
                     # Beginning of next year: january 1 to end_date
                     and_(
                         extract('month', Contact.birthday) <= end_month,
