@@ -12,9 +12,19 @@ class ContactModel(BaseModel):
     additional_info: Optional[str] = None
 
 
-class ContactCreate(ContactModel):
-    pass
-
-
 class ContactResponse(ContactModel):
     id: int
+
+
+class ContactUpdate(BaseModel):
+    name: Optional[str] = None
+    surname: Optional[str] = None
+    email: Optional[EmailStr] = None
+    phone_number: Optional[str] = None
+    birthday: Optional[date] = None
+    additional_info: Optional[str] = None
+
+
+class BirthdaysResponse(BaseModel):
+    message: str
+    contacts: list[ContactResponse] = []
